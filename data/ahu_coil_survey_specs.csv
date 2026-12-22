@@ -1,0 +1,4 @@
+od_mm,imperial,tube_pitch_mm,row_pitch_mm,typical_duty,recommended_fpi_range
+9.52,3/8",25.0,21.65,Clean AHU chilled-water and DX coils,10-14 FPI
+12.7,1/2",31.75,27.5,Commercial and hospital AHU cooling and heating coils,8-14 FPI
+15.88,5/8",38.1,33.0,Industrial steam dryer coils and anti-lint air heaters,6-10 FPI

@@ -1,0 +1,45 @@
+{
+  "ssot_date": "2026-12-22",
+  "maintainer": "MAZELU Heat Exchange",
+  "moq": 1,
+  "origin_datum": "O(0,0) at bottom-left corner when facing the air-entering side of the coil",
+  "tube_od_presets": [
+    {
+      "od_mm": 9.52,
+      "imperial": "3/8\"",
+      "row_pitch_mm": 21.65,
+      "tube_pitch_mm": 25.0,
+      "typical_duty": "Clean AHU chilled-water & DX coils"
+    },
+    {
+      "od_mm": 12.7,
+      "imperial": "1/2\"",
+      "row_pitch_mm": 27.5,
+      "tube_pitch_mm": 31.75,
+      "typical_duty": "Commercial/hospital AHU cooling & hot-water coils"
+    },
+    {
+      "od_mm": 15.88,
+      "imperial": "5/8\"",
+      "row_pitch_mm": 33.0,
+      "tube_pitch_mm": 38.1,
+      "typical_duty": "Industrial steam dryer coils, heavy-wall air heaters & washdown coils"
+    }
+  ],
+  "fpi_band": {
+    "min_fpi": 6,
+    "max_fpi": 14,
+    "anti_lint_dryer_fpi": [6, 8],
+    "standard_ahu_fpi": [10, 12, 14]
+  },
+  "survey_fields": [
+    {"code": "A", "name": "Finned Length (mm)", "rule": "0 < A <= C"},
+    {"code": "B", "name": "Finned Height (mm)", "rule": "0 < B <= D"},
+    {"code": "C", "name": "Casing Overall Length (mm)", "rule": "C >= A"},
+    {"code": "D", "name": "Casing Overall Height (mm)", "rule": "D >= B"},
+    {"code": "H", "name": "Supply Header X Offset from O(0,0) (mm)", "rule": "H >= 0"},
+    {"code": "I", "name": "Supply Header Y Elevation from O(0,0) (mm)", "rule": "0 <= I <= D"},
+    {"code": "J", "name": "Return Header X Offset from O(0,0) (mm)", "rule": "J >= 0"},
+    {"code": "K", "name": "Return Header Y Elevation from O(0,0) (mm)", "rule": "0 <= K <= D"}
+  ]
+}
