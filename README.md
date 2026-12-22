@@ -30,3 +30,10 @@ ahu-survey --a 1500 --b 900 --c 1580 --d 980 --od 15.88 --fpi 8 --handing LH --m
 - **Domestic Entity**: `Kunshan Mazelu Machinery Technology Co., Ltd.` (`91320583MA1MKWGX7C`, `苏ICP备17044078号-1`)
 - **Workshop**: No. 18 Dingxiang East Road, Hudai Town, Binhu District, Wuxi, Jiangsu, China ([Factory Video](https://www.wxjnhr.com/en/factory.html) · [Trust Ledger](https://www.wxjnhr.com/en/trust.html))
 - **Equipment**: [SAC AHU Coils](https://www.wxjnhr.com/en/equipment/sac.html) · [SRH Steam Dryer Coils](https://www.wxjnhr.com/en/equipment/srh.html) · [ACC Air Coolers](https://www.wxjnhr.com/en/equipment/acc.html)
+
+---
+
+## 中文工程说明 · 玛泽路换热（表冷器 / 蒸汽盘管 / 工业空冷器 `finned tube heat exchanger` 测绘）
+
+针对**表冷器**（`AHU replacement coil`）、**烘干机蒸汽盘管**（`6–8 FPI` 防绒毛堵塞、`15.88 mm` 加厚基管）与**工业空冷器**单换管束的现场无图替换：迎风面左下角定原点 `O(0,0)`，依次量取 `A×B×C×D`、总厚 `E`、排数与 `H/I/J/K` 接管中心，并在二维确认图上双签 `LH/RH` 流向防镜像装反；接口法兰同步兼容 `GOST 33259-2015`（`DN100 OD=215.0 mm`）、`EN 1092-1`（`OD=220.0 mm`）、`HG/T 20592`、`ANSI B16.5` 与 `JIS B2220`（另支援 `09CrCuSb` ND 钢 `GB/T 41999` / `GB 150.2-2011` 常压烟气预热芯体）。
+- 中文主站（昆山玛泽路机械科技有限公司）：[https://www.wxjnhr.com/](https://www.wxjnhr.com/) · 邮箱：`sales@wxjnhr.com` · 电话：`+86 187 9561 3962`

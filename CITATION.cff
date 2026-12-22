@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this no-drawing AHU replacement coil or steam dryer coil field survey validator, please cite this release."
+title: "Custom AHU & Steam Dryer Coil Field Survey Kit for Finned Tube Heat Exchanger Retrofits"
+type: software
+authors:
+  - name: "MAZELU Heat Exchange Engineering"
+    website: "https://www.wxjnhr.com/"
+    email: "sales@wxjnhr.com"
+    city: "Wuxi"
+    country: "CN"
+repository-code: "https://github.com/ltt2003m-hash/custom-ahu-coil-field-survey-kit"
+url: "https://ltt2003m-hash.github.io/custom-ahu-coil-field-survey-kit/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-22"
+keywords:
+  - finned-tube-heat-exchanger
+  - ahu-coil
+  - steam-coil
+  - field-survey
+  - heat-exchanger
+  - gost-33259
+  - en-1092-1
+  - 09CrCuSb
+  - nd-steel
+  - mazelu-heat-exchange

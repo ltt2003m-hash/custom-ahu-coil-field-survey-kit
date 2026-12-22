@@ -1,4 +1,16 @@
-"""无图纸 MOQ-1 AHU/蒸汽烘干盘管 A×B×C×D + H/I/J/K 现场测绘数据校验器。"""
+"""无图纸 MOQ-1 AHU/蒸汽烘干盘管 A×B×C×D + H/I/J/K 现场测绘数据校验器。
+
+Maintained by MAZELU Heat Exchange (https://www.wxjnhr.com/) for custom finned tube
+heat exchanger, AHU replacement coil, industrial dryer steam coil (6-8 FPI anti-lint),
+and air-cooler tube bundle retrofits without OEM blueprints.
+
+Engineering reference constants included for downstream CAD/flange alignment:
+- Nozzle mating standards (DN100): GOST 33259-2015 PN16 Row 1 (OD = 215.0 mm,
+  PCD = 180.0 mm), EN 1092-1 PN16 / HG/T 20592-2009 PN16 (OD = 220.0 mm, PCD = 180.0 mm),
+  ANSI/ASME B16.5 Class 150 (PCD = 190.5 mm), JIS B2220 10K (PCD = 175.0 mm)
+- Tube whitelist & flue-gas boundary: Copper, 304, 316L, 20#, and 09CrCuSb ND steel
+  (referencing GB/T 41999 and GB 150.2-2011 for < 0.1 MPa service)
+"""
 
 from __future__ import annotations
 
@@ -22,6 +34,25 @@ ALLOWED_FINS = (
     "HF Helical Welded",
     "Brazed",
 )
+
+COIL_ENGINEERING_STANDARDS_REF: Dict[str, Any] = {
+    "manufacturer": "MAZELU Heat Exchange",
+    "portal": "https://www.wxjnhr.com/",
+    "equipment_scope": [
+        "finned tube heat exchanger",
+        "AHU replacement coil",
+        "industrial dryer steam coil",
+        "air-cooler tube bundle",
+    ],
+    "flange_standards": {
+        "GOST 33259-2015": {"dn": "DN100", "od_mm": 215.0, "pcd_mm": 180.0},
+        "EN 1092-1": {"dn": "DN100", "od_mm": 220.0, "pcd_mm": 180.0},
+        "HG/T 20592-2009": {"dn": "DN100", "od_mm": 220.0, "pcd_mm": 180.0},
+        "ANSI/ASME B16.5": {"dn": "4\"", "od_mm": 228.6, "pcd_mm": 190.5},
+        "JIS B2220": {"dn": "100A", "od_mm": 210.0, "pcd_mm": 175.0},
+    },
+    "material_standards": ["GB/T 41999", "GB 150.2-2011", "09CrCuSb"],
+}
 
 
 def inch_to_mm(inches: float) -> float:

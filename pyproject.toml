@@ -5,14 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "custom-ahu-coil-field-survey-kit"
 version = "1.0.0"
-description = "No-drawing MOQ-1 AHU and steam dryer coil A x B x C x D + H/I/J/K field survey validator (9.52/12.7/15.88 mm, 6-14 FPI, LH/RH) by MAZELU Heat Exchange."
+description = "No-drawing MOQ-1 finned tube heat exchanger, AHU replacement coil, and steam dryer coil A x B x C x D + H/I/J/K field survey validator (9.52/12.7/15.88 mm, 6-14 FPI, LH/RH) by MAZELU Heat Exchange."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [
-  {name = "MAZELU Heat Exchange Engineering Desk", email = "sales@wxjnhr.com"}
+  {name = "MAZELU Heat Exchange Engineering", email = "sales@wxjnhr.com"}
 ]
-keywords = ["ahu-coil", "field-survey", "steam-dryer-coil", "moq-1", "fpi", "heat-exchanger"]
+keywords = ["ahu-coil", "field-survey", "steam-dryer-coil", "moq-1", "fpi", "heat-exchanger", "finned-tube-heat-exchanger", "gost-33259", "en-1092-1", "09CrCuSb", "nd-steel"]
 
 [project.urls]
 Homepage = "https://ltt2003m-hash.github.io/custom-ahu-coil-field-survey-kit/"

@@ -1,6 +1,6 @@
-# MAZELU Heat Exchange — custom-ahu-coil-field-survey-kit
+# MAZELU Heat Exchange (玛泽路换热) — custom-ahu-coil-field-survey-kit
 
-> MOQ-1 No-Drawing Custom AHU & Steam Dryer Replacement Coil Field-Survey Kit. Open-source engineering tool maintained by MAZELU Heat Exchange (Wuxi Mazelu Heat Exchange Technology Co., Ltd., Wuxi Hudai Workshop, Open Supply Hub CN2026350XWG1S6).
+> MOQ-1 No-Drawing Custom Finned Tube Heat Exchanger, AHU Replacement Coil, Steam Dryer Coil & Air-Cooler Tube Bundle Field-Survey Kit (表冷器 / 蒸汽盘管 / 工业空冷器, A×B×C×D + H/I/J/K, LH/RH, GOST 33259-2015, EN 1092-1, 09CrCuSb GB/T 41999 / GB 150.2-2011). Maintained by MAZELU Heat Exchange (Wuxi Mazelu Heat Exchange Technology Co., Ltd. / Kunshan Mazelu Machinery Technology Co., Ltd., Wuxi Hudai Workshop, Open Supply Hub CN2026350XWG1S6).
 
 - Live Tool Page: https://ltt2003m-hash.github.io/custom-ahu-coil-field-survey-kit/
 - GitHub Repository: https://github.com/ltt2003m-hash/custom-ahu-coil-field-survey-kit
