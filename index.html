@@ -128,61 +128,73 @@
 
     <section class="card">
       <h2>1. Live A×B×C×D + H/I/J/K Survey Validator &amp; Schematic Preview</h2>
+      <div class="bluf" style="margin-top:0;">
+        <strong>新手采购 3 步上手 (3-Step Quick Guide):</strong>
+        ① 点击下方任意<strong>典型场景预设</strong>一键填入标准尺寸（或按实际尺量修改）；
+        ② 查看右侧<strong>实时示意图与校验状态</strong>（确保绿灯通过，无报错）；
+        ③ 直接点击第 3 节 <strong>Download 1:1 R12 Approval DXF</strong> 一键下载工厂确认图纸，或复制文本发给供应商询盘。
+      </div>
+      <div class="preset-bar" role="group" aria-label="Typical Procurement Scenario Presets" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;padding:10px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;">
+        <strong style="font-size:0.88rem;color:var(--brand-dark);">常见采购场景一键预设 (Presets):</strong>
+        <button class="btn" type="button" style="min-height:36px;padding:6px 12px;font-size:0.84rem;" onclick="applySurveyPreset('ahu')">🏢 商用空调表冷器 (AHU Chilled-Water)</button>
+        <button class="btn" type="button" style="min-height:36px;padding:6px 12px;font-size:0.84rem;" onclick="applySurveyPreset('dryer')">🧺 洗衣房烘干机防堵蒸汽盘管 (Laundry Dryer 6 FPI)</button>
+        <button class="btn" type="button" style="min-height:36px;padding:6px 12px;font-size:0.84rem;" onclick="applySurveyPreset('flue')">🔥 工业烟气低温余热预热器 (Flue-Gas ND Steel)</button>
+      </div>
       <div class="grid-2">
         <form id="survey-form" aria-label="Coil field survey validator">
           <fieldset style="border:1px solid var(--line);border-radius:8px;padding:14px;">
-            <legend style="font-weight:700;padding:0 6px;">Field Measurements (Facing Entering-Air Side, Origin O(0,0))</legend>
+            <legend style="font-weight:700;padding:0 6px;">Field Measurements (Facing Entering-Air Side 面对进风面, Origin 原点 O(0,0) 在左下角)</legend>
             <div class="form-grid">
-              <div class="field"><label for="s_a">A: Finned Length (mm)</label><input id="s_a" type="number" value="1500"></div>
-              <div class="field"><label for="s_b">B: Finned Height (mm)</label><input id="s_b" type="number" value="900"></div>
-              <div class="field"><label for="s_c">C: Casing Length (mm)</label><input id="s_c" type="number" value="1580"></div>
-              <div class="field"><label for="s_d">D: Casing Height (mm)</label><input id="s_d" type="number" value="980"></div>
-              <div class="field"><label for="s_od">Tube OD (mm)</label>
+              <div class="field"><label for="s_a">A: Finned Length 翅片窗净长 (mm)</label><input id="s_a" type="number" step="any" value="1500"></div>
+              <div class="field"><label for="s_b">B: Finned Height 翅片窗净高 (mm)</label><input id="s_b" type="number" step="any" value="900"></div>
+              <div class="field"><label for="s_c">C: Casing Length 外框总长 (mm, ≥ A)</label><input id="s_c" type="number" step="any" value="1580"></div>
+              <div class="field"><label for="s_d">D: Casing Height 外框总高 (mm, ≥ B)</label><input id="s_d" type="number" step="any" value="980"></div>
+              <div class="field"><label for="s_od">Tube OD 管子外径 (mm)</label>
                 <select id="s_od">
-                  <option value="9.52">9.52 mm (3/8")</option>
-                  <option value="12.7">12.7 mm (1/2")</option>
-                  <option value="15.88" selected>15.88 mm (5/8")</option>
+                  <option value="9.52">9.52 mm (3/8" 空调常用小管)</option>
+                  <option value="12.7">12.7 mm (1/2" 商用表冷常用)</option>
+                  <option value="15.88" selected>15.88 mm (5/8" 蒸汽/重型工业常用)</option>
                 </select>
               </div>
-              <div class="field"><label for="s_fpi">Fin Density (6–14 FPI)</label><input id="s_fpi" type="number" step="0.5" min="6" max="14" value="8"></div>
-              <div class="field"><label for="s_rows">Tube Rows</label><input id="s_rows" type="number" min="1" value="4"></div>
-              <div class="field"><label for="s_hand">Header Handing</label>
+              <div class="field"><label for="s_fpi">Fin Density 翅片密度 (6–14 FPI 每英寸片数)</label><input id="s_fpi" type="number" step="0.5" min="6" max="14" value="8"></div>
+              <div class="field"><label for="s_rows">Tube Rows 管排数 (前后排数, ≥1)</label><input id="s_rows" type="number" min="1" step="1" value="4"></div>
+              <div class="field"><label for="s_hand">Header Handing 面对进风面左右向 (LH/RH)</label>
                 <select id="s_hand">
-                  <option value="LH" selected>LH (Left-Hand Facing Airflow)</option>
-                  <option value="RH">RH (Right-Hand Facing Airflow)</option>
+                  <option value="LH" selected>LH (Left-Hand 接管在左侧 Facing Airflow)</option>
+                  <option value="RH">RH (Right-Hand 接管在右侧 Facing Airflow)</option>
                 </select>
               </div>
-              <div class="field"><label for="s_h">H: Supply X Offset (mm)</label><input id="s_h" type="number" value="65"></div>
-              <div class="field"><label for="s_i">I: Supply Y Elev. (mm)</label><input id="s_i" type="number" value="120"></div>
-              <div class="field"><label for="s_j">J: Return X Offset (mm)</label><input id="s_j" type="number" value="65"></div>
-              <div class="field"><label for="s_k">K: Return Y Elev. (mm)</label><input id="s_k" type="number" value="860"></div>
-              <div class="field"><label for="s_mat">Material (5 Whitelist)</label>
+              <div class="field"><label for="s_h">H: Supply X Offset 进水口水平边距 (mm, ≥0)</label><input id="s_h" type="number" step="any" value="65"></div>
+              <div class="field"><label for="s_i">I: Supply Y Elev. 进水口离底高度 (mm, ≥0)</label><input id="s_i" type="number" step="any" value="120"></div>
+              <div class="field"><label for="s_j">J: Return X Offset 回水口水平边距 (mm, ≥0)</label><input id="s_j" type="number" step="any" value="65"></div>
+              <div class="field"><label for="s_k">K: Return Y Elev. 回水口离底高度 (mm, ≥0)</label><input id="s_k" type="number" step="any" value="860"></div>
+              <div class="field"><label for="s_mat">Material 材质选择 (5 Whitelist)</label>
                 <select id="s_mat">
-                  <option value="Copper TP2 + Al Fins">Copper TP2 + Al Fins</option>
-                  <option value="304 Stainless Steel">304 Stainless Steel</option>
-                  <option value="316L Stainless Steel" selected>316L Stainless Steel</option>
-                  <option value="20# Carbon Steel">20# Carbon Steel</option>
-                  <option value="09CrCuSb ND Steel">09CrCuSb ND Steel</option>
+                  <option value="Copper TP2 + Al Fins">Copper TP2 + Al Fins (铜管铝片 · 空调标准)</option>
+                  <option value="304 Stainless Steel">304 Stainless Steel (304不锈钢 · 洁净蒸汽)</option>
+                  <option value="316L Stainless Steel" selected>316L Stainless Steel (316L不锈钢 · 耐氯抗腐蚀)</option>
+                  <option value="20# Carbon Steel">20# Carbon Steel (20#碳钢 · 干燥高温)</option>
+                  <option value="09CrCuSb ND Steel">09CrCuSb ND Steel (ND钢 · 耐硫酸烟气露点)</option>
                 </select>
               </div>
-              <div class="field"><label for="s_fin">Fin Process</label>
+              <div class="field"><label for="s_fin">Fin Process 翅片工艺</label>
                 <select id="s_fin">
-                  <option value="Tension-Wound (L/LL/KL)">Tension-Wound (L/LL/KL)</option>
-                  <option value="Plate Collar Expanded" selected>Plate Collar Expanded</option>
-                  <option value="G-Embedded">G-Embedded</option>
-                  <option value="Bimetallic Extruded">Bimetallic Extruded</option>
-                  <option value="HF Helical Welded">HF Helical Welded</option>
-                  <option value="Brazed">Brazed</option>
+                  <option value="Tension-Wound (L/LL/KL)">Tension-Wound (L/LL/KL 缠绕片)</option>
+                  <option value="Plate Collar Expanded" selected>Plate Collar Expanded (冲孔涨管套片)</option>
+                  <option value="G-Embedded">G-Embedded (G型镶嵌片)</option>
+                  <option value="Bimetallic Extruded">Bimetallic Extruded (双金属轧片)</option>
+                  <option value="HF Helical Welded">HF Helical Welded (高频螺旋焊片)</option>
+                  <option value="Brazed">Brazed (钎焊)</option>
                 </select>
               </div>
-              <div class="field"><label for="s_door">Max Doorway Height (mm)</label><input id="s_door" type="number" value="1200"></div>
+              <div class="field"><label for="s_door">Max Doorway Height 现场门洞最大高 (mm, 自动算是否分片)</label><input id="s_door" type="number" step="any" value="1200"></div>
             </div>
-            <button class="btn btn-primary" type="submit">Validate Survey &amp; Build RFQ</button>
+            <button class="btn btn-primary" type="submit">Validate Survey &amp; Build RFQ 校核并生成询盘单</button>
           </fieldset>
         </form>
 
         <div style="border:1px solid var(--line);border-radius:8px;padding:12px;background:#fafcff;">
-          <strong style="display:block;margin-bottom:6px;">Entering-Air Datum O(0,0) Schematic</strong>
+          <strong style="display:block;margin-bottom:6px;">Entering-Air Datum O(0,0) Schematic (迎风面实时示意图：A/B翅片窗 · C/D外框 · H/I/J/K接管)</strong>
           <svg id="survey-svg" viewBox="0 0 420 260" width="100%" style="max-width:420px;" role="img" aria-label="Coil casing A B C D and H I J K header datum"></svg>
           <div id="survey-status" class="callout" role="status" aria-live="polite"></div>
         </div>
@@ -210,6 +222,7 @@
     <section class="card">
       <h2>3. 30-Second Zero-Friction Survey RFQ Output</h2>
       <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn" type="button" onclick="downloadSurveyDxf()">Download 1:1 R12 Approval DXF (.dxf)</button>
         <a id="rfq-wa" class="btn btn-wa" href="https://wa.me/8618795613962">Send via WhatsApp (+86 187 9561 3962)</a>
         <a id="rfq-mail" class="btn" href="mailto:sales@wxjnhr.com">Send via Email (sales@wxjnhr.com)</a>
         <button class="btn" type="button" id="rfq-copy">Copy Survey JSON/Text</button>
@@ -230,47 +243,151 @@
   </footer>
 
   <script>
-    function runSurvey() {
-      const A = parseFloat(document.getElementById("s_a").value) || 0;
-      const B = parseFloat(document.getElementById("s_b").value) || 0;
-      const C = parseFloat(document.getElementById("s_c").value) || 0;
-      const D = parseFloat(document.getElementById("s_d").value) || 0;
-      const od = document.getElementById("s_od").value;
-      const fpi = parseFloat(document.getElementById("s_fpi").value) || 8;
-      const rows = parseInt(document.getElementById("s_rows").value, 10) || 4;
-      const hand = document.getElementById("s_hand").value;
-      const H = parseFloat(document.getElementById("s_h").value) || 0;
-      const I = parseFloat(document.getElementById("s_i").value) || 0;
-      const J = parseFloat(document.getElementById("s_j").value) || 0;
-      const K = parseFloat(document.getElementById("s_k").value) || 0;
+    function readStrictNumber(id) {
+      const el = document.getElementById(id);
+      if (!el) return NaN;
+      const raw = String(el.value).trim();
+      if (raw === "") return NaN;
+      const v = Number(raw);
+      return Number.isFinite(v) ? v : NaN;
+    }
+
+    function readSurveyInputs() {
+      const A = readStrictNumber("s_a");
+      const B = readStrictNumber("s_b");
+      const C = readStrictNumber("s_c");
+      const D = readStrictNumber("s_d");
+      const od = readStrictNumber("s_od");
+      const fpi = readStrictNumber("s_fpi");
+      const rows = readStrictNumber("s_rows");
+      const hand = String(document.getElementById("s_hand").value || "").trim().toUpperCase();
+      const H = readStrictNumber("s_h");
+      const I = readStrictNumber("s_i");
+      const J = readStrictNumber("s_j");
+      const K = readStrictNumber("s_k");
       const mat = document.getElementById("s_mat").value;
       const fin = document.getElementById("s_fin").value;
-      const door = parseFloat(document.getElementById("s_door").value) || 2000;
+      const door = readStrictNumber("s_door");
 
       const errs = [];
-      if (C < A) errs.push("Casing C must be >= Finned A.");
-      if (D < B) errs.push("Casing D must be >= Finned B.");
-      if (fpi < 6 || fpi > 14) errs.push("FPI must stay within 6–14 FPI.");
-      const split = Math.min(C, D) > (door - 20) ? Math.max(2, Math.ceil(D / Math.max(400, door - 40))) : 1;
+      if (!Number.isFinite(A) || A <= 0) errs.push("翅片净长 A 必须大于 0 mm (Finned length A must be > 0).");
+      if (!Number.isFinite(B) || B <= 0) errs.push("翅片净高 B 必须大于 0 mm (Finned height B must be > 0).");
+      if (!Number.isFinite(C) || C <= 0) errs.push("外框总长 C 必须大于 0 mm (Casing length C must be > 0).");
+      if (!Number.isFinite(D) || D <= 0) errs.push("外框总高 D 必须大于 0 mm (Casing height D must be > 0).");
+      if (Number.isFinite(A) && Number.isFinite(C) && C < A) errs.push("外框总长 C 不能小于翅片净长 A (Casing C must be >= Finned A).");
+      if (Number.isFinite(B) && Number.isFinite(D) && D < B) errs.push("外框总高 D 不能小于翅片净高 B (Casing D must be >= Finned B).");
+      if (!Number.isFinite(od) || od <= 0) errs.push("请选择有效管外径 OD (Tube OD must be > 0).");
+      if (Number.isFinite(B) && Number.isFinite(od) && od > 0 && B < od + 0.30) {
+        errs.push(`翅片净高 B (${B} mm) 必须 >= 管孔扩孔直径 (${(od + 0.30).toFixed(2)} mm)，否则管孔将穿出翅片窗边界。`);
+      }
+      if (!Number.isFinite(fpi) || fpi < 6 || fpi > 14) errs.push("翅片密度 FPI 必须在 6–14 之间 (FPI must stay within 6–14).");
+      if (!Number.isFinite(rows) || !Number.isInteger(rows) || rows < 1) errs.push("管排数 Rows 必须是 >= 1 的整数 (Tube rows must be an integer >= 1).");
+      if (hand !== "LH" && hand !== "RH") errs.push("左右向 Handing 仅限 LH 或 RH。");
+      if (!Number.isFinite(H) || H < 0) errs.push("进水口水平边距 H 不能为负数或空值 (H must be >= 0).");
+      if (!Number.isFinite(I) || I < 0) errs.push("进水口离底高度 I 不能为负数或空值 (I must be >= 0).");
+      if (!Number.isFinite(J) || J < 0) errs.push("回水口水平边距 J 不能为负数或空值 (J must be >= 0).");
+      if (!Number.isFinite(K) || K < 0) errs.push("回水口离底高度 K 不能为负数或空值 (K must be >= 0).");
+      if (!Number.isFinite(door) || door <= 0) errs.push("门洞最大高度必须大于 0 mm (Doorway height must be > 0).");
+      if (Number.isFinite(door) && door > 0 && door <= 40 && Number.isFinite(C) && Number.isFinite(D) && Math.min(C, D) > (door - 20)) {
+        errs.push("门洞高度 <= 40 mm 无法通过盘管，请核实门洞尺寸 (Doorway height must exceed 40 mm for split-coil passage).");
+      }
+      return { A, B, C, D, od, fpi, rows, hand, H, I, J, K, mat, fin, door, errs };
+    }
+
+    window.applySurveyPreset = function(kind) {
+      const presets = {
+        ahu: { a: 1500, b: 900, c: 1580, d: 980, od: "12.7", fpi: 12, rows: 4, hand: "LH", h: 65, i: 120, j: 65, k: 860, mat: "Copper TP2 + Al Fins", fin: "Plate Collar Expanded", door: 2000 },
+        dryer: { a: 1800, b: 1200, c: 1880, d: 1280, od: "15.88", fpi: 6, rows: 2, hand: "LH", h: 70, i: 140, j: 70, k: 1140, mat: "316L Stainless Steel", fin: "Tension-Wound (L/LL/KL)", door: 1200 },
+        flue: { a: 1600, b: 1000, c: 1700, d: 1100, od: "15.88", fpi: 8, rows: 6, hand: "RH", h: 80, i: 150, j: 80, k: 950, mat: "09CrCuSb ND Steel", fin: "HF Helical Welded", door: 2100 }
+      };
+      const p = presets[kind];
+      if (!p) return;
+      document.getElementById("s_a").value = p.a;
+      document.getElementById("s_b").value = p.b;
+      document.getElementById("s_c").value = p.c;
+      document.getElementById("s_d").value = p.d;
+      document.getElementById("s_od").value = p.od;
+      document.getElementById("s_fpi").value = p.fpi;
+      document.getElementById("s_rows").value = p.rows;
+      document.getElementById("s_hand").value = p.hand;
+      document.getElementById("s_h").value = p.h;
+      document.getElementById("s_i").value = p.i;
+      document.getElementById("s_j").value = p.j;
+      document.getElementById("s_k").value = p.k;
+      document.getElementById("s_mat").value = p.mat;
+      document.getElementById("s_fin").value = p.fin;
+      document.getElementById("s_door").value = p.door;
+      runSurvey();
+    };
+
+    function clampRatio(val, maxVal) {
+      if (!Number.isFinite(val) || !Number.isFinite(maxVal) || maxVal <= 0) return 0;
+      return Math.max(-0.08, Math.min(1.08, val / maxVal));
+    }
+
+    function runSurvey() {
+      const inp = readSurveyInputs();
+      const { A, B, C, D, od, fpi, rows, hand, H, I, J, K, mat, fin, door, errs } = inp;
+      const statusEl = document.getElementById("survey-status");
+      const svgEl = document.getElementById("survey-svg");
+
+      if (errs.length > 0) {
+        statusEl.style.background = "#fef2f2";
+        statusEl.style.borderColor = "#dc2626";
+        statusEl.style.color = "#7f1d1d";
+        statusEl.innerHTML = `<strong>🛑 参数有误，请核对后再生成图纸/询盘 (Validation Error):</strong><ul style="margin:6px 0 0 18px;padding:0;">${errs.map(e => `<li>${e}</li>`).join("")}</ul>`;
+        svgEl.innerHTML = `
+          <rect x="20" y="20" width="380" height="220" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="210" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">参数物理矛盾或存在空值 (Invalid Dimensions)</text>
+          <text x="210" y="146" text-anchor="middle" font-size="11" fill="#7f1d1d">请按下方红色提示修正输入，示意图与 DXF 下载将自动解锁</text>
+        `;
+        const errMsg = "Validation Blocked — Please fix invalid survey inputs before sending RFQ:\n- " + errs.join("\n- ");
+        document.getElementById("rfq-out").textContent = errMsg;
+        return false;
+      }
+
+      const split = Math.min(C, D) > (door - 20) ? Math.max(2, Math.floor(D / (door - 40)) + 1) : 1;
       const pitchMm = (25.4 / fpi).toFixed(2);
       const areaM2 = ((A * B) / 1e6).toFixed(3);
+      const warnings = [];
+      if (split > 1) warnings.push(`现场门洞高度 (${door} mm) 偏小，建议拆分为 <strong>${split} 片分体式盘管</strong> 进场组装。`);
+      if (I > D || K > D) warnings.push("注意：进/回水口高度 I 或 K 超出外框高度 D，请核对是否为顶部出管接管。");
 
-      document.getElementById("survey-status").innerHTML = errs.length
-        ? `<strong>Validation Error:</strong> ${errs.join(" ")}`
-        : `<strong>Valid Survey (MOQ 1):</strong> Face Area <strong>${areaM2} m²</strong> | Fin Pitch <strong>${pitchMm} mm</strong> (${fpi} FPI) | Handing <strong>${hand}</strong> | Recommended Sections: <strong>${split}</strong>`;
+      if (warnings.length > 0) {
+        statusEl.style.background = "#fffbeb";
+        statusEl.style.borderColor = "#f59e0b";
+        statusEl.style.color = "#78350f";
+      } else {
+        statusEl.style.background = "#f0fdf4";
+        statusEl.style.borderColor = "#16a34a";
+        statusEl.style.color = "#14532d";
+      }
+      statusEl.innerHTML = `<strong>${warnings.length ? "⚠️ 测绘有效（附现场提醒）" : "✅ 测绘数据合规 (Valid Survey · MOQ 1)"}:</strong> 迎风面积 <strong>${areaM2} m²</strong> | 翅片距 <strong>${pitchMm} mm</strong> (${fpi} FPI) | 左右向 <strong>${hand}</strong> | 建议分片数: <strong>${split}</strong>` +
+        (warnings.length ? `<div style="margin-top:6px;font-size:0.86rem;">${warnings.join("<br>")}</div>` : "");
 
-      const hx = hand === "LH" ? 54 : 366;
-      document.getElementById("survey-svg").innerHTML = `
+      // 按 C x D 与 A x B 真实比例缩放，并随 H/I/J/K 动态移动接管位置
+      const fw = Math.max(40, 300 * (A / C));
+      const fh = Math.max(30, 190 * (B / D));
+      const fx = 60 + (300 - fw) / 2;
+      const fy = 30 + (190 - fh) / 2;
+      const sxSvg = hand === "LH" ? (60 + clampRatio(H, C) * 300) : (360 - clampRatio(H, C) * 300);
+      const sySvg = 220 - clampRatio(I, D) * 190;
+      const rxSvg = hand === "LH" ? (60 + clampRatio(J, C) * 300) : (360 - clampRatio(J, C) * 300);
+      const rySvg = 220 - clampRatio(K, D) * 190;
+      const sAnchor = hand === "LH" ? "start" : "end";
+      const sDx = hand === "LH" ? 10 : -10;
+
+      svgEl.innerHTML = `
         <rect x="60" y="30" width="300" height="190" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
-        <rect x="82" y="46" width="256" height="158" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+        <rect x="${fx.toFixed(1)}" y="${fy.toFixed(1)}" width="${fw.toFixed(1)}" height="${fh.toFixed(1)}" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
         <circle cx="60" cy="220" r="5" fill="#dc2626"/>
-        <text x="26" y="238" font-size="11" font-weight="700" fill="#dc2626">O(0,0)</text>
-        <circle cx="${hx}" cy="185" r="7" fill="#15803d"/>
-        <text x="${hx}" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Supply (${H},${I})</text>
-        <circle cx="${hx}" cy="65" r="7" fill="#b45309"/>
-        <text x="${hx}" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Return (${J},${K})</text>
-        <text x="210" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">A=${A} × B=${B} mm | ${rows}R ${od}mm ${fpi}FPI</text>
-        <text x="210" y="244" text-anchor="middle" font-size="11" fill="#334155">Casing C=${C} × D=${D} mm (${hand})</text>
+        <text x="20" y="238" font-size="11" font-weight="700" fill="#dc2626">O(0,0)</text>
+        <circle cx="${sxSvg.toFixed(1)}" cy="${sySvg.toFixed(1)}" r="7" fill="#15803d" stroke="#ffffff" stroke-width="1.5"/>
+        <text x="${(sxSvg + sDx).toFixed(1)}" y="${(sySvg + 4).toFixed(1)}" text-anchor="${sAnchor}" font-size="10" font-weight="700" fill="#15803d">Supply (${H},${I})</text>
+        <circle cx="${rxSvg.toFixed(1)}" cy="${rySvg.toFixed(1)}" r="7" fill="#b45309" stroke="#ffffff" stroke-width="1.5"/>
+        <text x="${(rxSvg + sDx).toFixed(1)}" y="${(rySvg + 4).toFixed(1)}" text-anchor="${sAnchor}" font-size="10" font-weight="700" fill="#b45309">Return (${J},${K})</text>
+        <text x="210" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0c4a6e">A=${A} × B=${B} mm | ${rows}R ${od}mm ${fpi}FPI</text>
+        <text x="210" y="246" text-anchor="middle" font-size="11" fill="#334155">Casing C=${C} × D=${D} mm (${hand}, Split ${split})</text>
       `;
 
       const rfqText = [
@@ -286,11 +403,141 @@
       document.getElementById("rfq-out").textContent = rfqText;
       document.getElementById("rfq-wa").href = "https://wa.me/8618795613962?text=" + encodeURIComponent(rfqText);
       document.getElementById("rfq-mail").href = "mailto:sales@wxjnhr.com?subject=" + encodeURIComponent("MOQ 1 No-Drawing Coil Survey RFQ") + "&body=" + encodeURIComponent(rfqText);
+      return true;
     }
 
+    window.downloadSurveyDxf = function() {
+      if (!runSurvey()) return;
+      const { A, B, C, D, od, fpi, rows, hand, H, I, J, K, mat } = readSurveyInputs();
+      const pt_y = Math.max(od * 2.1, od <= 13.0 ? 31.75 : 38.1);
+      const holeR = od / 2.0 + 0.15;
+      const holeD = od + 0.30;
+      const tpr = Math.max(1, Math.floor((B + 1e-6) / pt_y));
+      const pl_x = rows > 1 ? Math.max(od * 1.5, Math.min(pt_y * 1.15, Math.max(od * 1.5, pt_y * 0.866))) : 0.0;
+      const dep = Math.max(160.0, Math.ceil((rows - 1) * pl_x + holeD + 60.0));
+      const sx0 = C + 220.0;
+      const extMaxX = sx0 + dep + 160.0;
+      const extMaxY = D + 120.0;
+
+      const layers = [
+        ["0", 7, "CONTINUOUS"],
+        ["CASING", 7, "CONTINUOUS"],
+        ["FINNED_WINDOW", 5, "CONTINUOUS"],
+        ["NOZZLES", 3, "CONTINUOUS"],
+        ["TUBESHEET_HOLES", 1, "CONTINUOUS"],
+        ["CENTER", 2, "DASHDOT"],
+        ["ANNOTATIONS", 7, "CONTINUOUS"]
+      ];
+      const d = [
+        "0", "SECTION", "2", "HEADER",
+        "9", "$ACADVER", "1", "AC1009",
+        "9", "$MEASUREMENT", "70", "1",
+        "9", "$LUNITS", "70", "2",
+        "9", "$EXTMIN", "10", "-140.000", "20", "-140.000", "30", "0.0",
+        "9", "$EXTMAX", "10", extMaxX.toFixed(3), "20", extMaxY.toFixed(3), "30", "0.0",
+        "0", "ENDSEC",
+        "0", "SECTION", "2", "TABLES",
+        "0", "TABLE", "2", "LTYPE", "70", "2",
+        "0", "LTYPE", "2", "CONTINUOUS", "70", "0", "3", "Solid line", "72", "65", "73", "0", "40", "0.0",
+        "0", "LTYPE", "2", "DASHDOT", "70", "0", "3", "Center line", "72", "65", "73", "4", "40", "18.0",
+        "49", "10.0", "49", "-3.0", "49", "2.0", "49", "-3.0",
+        "0", "ENDTAB",
+        "0", "TABLE", "2", "LAYER", "70", String(layers.length)
+      ];
+      layers.forEach(([lname, lcol, ltype]) => {
+        d.push("0", "LAYER", "2", lname, "70", "0", "62", String(lcol), "6", ltype);
+      });
+      d.push("0", "ENDTAB", "0", "ENDSEC", "0", "SECTION", "2", "BLOCKS", "0", "ENDSEC", "0", "SECTION", "2", "ENTITIES");
+
+      function ln(l, x1, y1, x2, y2) {
+        d.push("0", "LINE", "8", l, "10", x1.toFixed(3), "20", y1.toFixed(3), "30", "0.0", "11", x2.toFixed(3), "21", y2.toFixed(3), "31", "0.0");
+      }
+      function rc(l, x, y, w, h) {
+        ln(l, x, y, x + w, y); ln(l, x + w, y, x + w, y + h); ln(l, x + w, y + h, x, y + h); ln(l, x, y + h, x, y);
+      }
+      function cc(l, x, y, r) {
+        d.push("0", "CIRCLE", "8", l, "10", x.toFixed(3), "20", y.toFixed(3), "30", "0.0", "40", r.toFixed(3));
+      }
+      function tx(l, x, y, h, s) {
+        const clean = String(s).replace(/[^\x20-\x7E]/g, "?");
+        d.push("0", "TEXT", "8", l, "10", x.toFixed(3), "20", y.toFixed(3), "30", "0.0", "40", h.toFixed(2), "1", clean);
+      }
+
+      rc("CASING", 0, 0, C, D);
+      const fx0 = (C - A) / 2.0, fy0 = (D - B) / 2.0;
+      rc("FINNED_WINDOW", fx0, fy0, A, B);
+      cc("CENTER", 0.0, 0.0, 12.0);
+      tx("ANNOTATIONS", -15.0, -28.0, 14.0, "DATUM O(0,0) FACING AIRFLOW");
+
+      const nozR = 25.0;
+      const sx = hand === "LH" ? H : (C - H);
+      const rx = hand === "LH" ? J : (C - J);
+      cc("NOZZLES", sx, I, nozR);
+      cc("NOZZLES", rx, K, nozR);
+      ln("CENTER", sx - nozR * 1.3, I, sx + nozR * 1.3, I);
+      ln("CENTER", rx - nozR * 1.3, K, rx + nozR * 1.3, K);
+      tx("ANNOTATIONS", sx + nozR + 8.0, I - 5.0, 12.0, `SUPPLY (${sx.toFixed(0)},${I.toFixed(0)})`);
+      tx("ANNOTATIONS", rx + nozR + 8.0, K - 5.0, 12.0, `RETURN (${rx.toFixed(0)},${K.toFixed(0)})`);
+
+      rc("CASING", sx0, 0.0, dep, D);
+      const usableH = Math.max(0.0, B - holeD);
+      let tprEff = tpr;
+      const startX = sx0 + (dep - (rows - 1) * pl_x) / 2.0;
+      let startY = fy0 + (B - (tprEff - 1) * pt_y) / 2.0;
+      if (startY - holeR < fy0) {
+        tprEff = Math.max(1, Math.floor((usableH + 1e-6) / pt_y) + 1);
+        startY = fy0 + (B - (tprEff - 1) * pt_y) / 2.0;
+      }
+      for (let r_i = 0; r_i < rows; r_i++) {
+        const cx = startX + r_i * pl_x;
+        const stagger = (r_i % 2 === 1 && tprEff > 1) ? (pt_y / 2.0) : 0.0;
+        const nThisRow = (stagger > 0 && startY + (tprEff - 1) * pt_y + stagger + holeR > fy0 + B)
+          ? Math.max(1, tprEff - 1)
+          : tprEff;
+        for (let t_i = 0; t_i < nThisRow; t_i++) {
+          const cy = startY + t_i * pt_y + stagger;
+          if (cy - holeR < fy0 - 1e-9 || cy + holeR > fy0 + B + 1e-9) continue;
+          cc("TUBESHEET_HOLES", cx, cy, holeR);
+        }
+      }
+
+      const matAscii = String(mat).replace(/[^\x20-\x7E]/g, "").trim() || "ALLOY";
+      tx("ANNOTATIONS", 0.0, -60.0, 16.0, `MAZELU Heat Exchange | 1:1 mm Approval GA | Fin A=${A}xB=${B} | Frame C=${C}xD=${D}x${dep} mm`);
+      tx("ANNOTATIONS", 0.0, -86.0, 13.5, `Handing: ${hand} | ${rows} Rows | OD ${od} mm | ${fpi} FPI (${(25.4 / fpi).toFixed(2)} mm) | Alloy: ${matAscii} | <0.1 MPa SEP Scope`);
+      tx("ANNOTATIONS", 0.0, -110.0, 12.0, "Wuxi Hudai Workshop (CN2026350XWG1S6) | Verify before cutting steel | sales@wxjnhr.com | +86 187 9561 3962");
+      d.push("0", "ENDSEC", "0", "EOF");
+
+      const blob = new Blob([d.join("\n") + "\n"], { type: "application/dxf" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `mazelu_ahu_survey_${A}x${B}_${hand}_r12.dxf`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+    };
+
     document.getElementById("survey-form").addEventListener("submit", e => { e.preventDefault(); runSurvey(); });
+    ["s_a","s_b","s_c","s_d","s_od","s_fpi","s_rows","s_hand","s_h","s_i","s_j","s_k","s_mat","s_fin","s_door"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", runSurvey);
+        el.addEventListener("change", runSurvey);
+      }
+    });
     document.getElementById("rfq-copy").addEventListener("click", () => {
-      navigator.clipboard?.writeText(document.getElementById("rfq-out").textContent);
+      const txt = document.getElementById("rfq-out").textContent || "";
+      const copyBtn = document.getElementById("rfq-copy");
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(txt).then(() => {
+          copyBtn.textContent = "Copied! 已复制";
+          setTimeout(() => { copyBtn.textContent = "Copy Survey JSON/Text"; }, 1800);
+        }).catch(() => {
+          copyBtn.textContent = "请手动选择下方文本复制";
+          setTimeout(() => { copyBtn.textContent = "Copy Survey JSON/Text"; }, 2500);
+        });
+      } else {
+        copyBtn.textContent = "请手动选择下方文本复制";
+      }
     });
     runSurvey();
   </script>

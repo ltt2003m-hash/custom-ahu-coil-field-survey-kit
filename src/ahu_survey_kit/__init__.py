@@ -17,6 +17,7 @@ __all__ = [
     "COIL_ENGINEERING_STANDARDS_REF",
     "inch_to_mm",
     "load_survey_specs",
-    "validate_coil_survey",
+    "validate_coil_survey", "generate_coil_approval_dxf_r12",
 ]
 __version__ = "1.0.0"
+from .dxf_approval import generate_coil_approval_dxf_r12

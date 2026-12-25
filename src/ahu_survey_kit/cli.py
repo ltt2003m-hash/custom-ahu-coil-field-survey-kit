@@ -7,6 +7,8 @@ import json
 import sys
 from typing import List, Optional
 
+from pathlib import Path
+from .dxf_approval import generate_coil_approval_dxf_r12
 from .validator import validate_coil_survey
 
 
@@ -33,6 +35,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--service", default="AHU Chilled Water", help="Service type")
     parser.add_argument("--door-w", type=float, default=None, help="Access doorway width (mm)")
     parser.add_argument("--door-h", type=float, default=None, help="Access doorway height (mm)")
+    parser.add_argument("--dxf", default=None, help="Optional output path for 1:1 mm AutoCAD R12 approval .dxf blueprint")
     args = parser.parse_args(argv)
 
     result = validate_coil_survey(
@@ -55,6 +58,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         doorway_width_mm=args.door_w,
         doorway_height_mm=args.door_h,
     )
+    if args.dxf and result['valid']:
+        dxf_str = generate_coil_approval_dxf_r12(
+            a_finned_length_mm=args.a, b_finned_height_mm=args.b, c_casing_length_mm=args.c, d_casing_height_mm=args.d,
+            casing_depth_mm=args.depth, rows=args.rows, tube_od_mm=args.od, fpi=args.fpi, handing=args.handing,
+            h_supply_x_mm=args.h, i_supply_y_mm=args.i, j_return_x_mm=args.j, k_return_y_mm=args.k, material=args.material,
+        )
+        Path(args.dxf).write_text(dxf_str, encoding='ascii')
+        result['dxf_exported'] = str(args.dxf)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["valid"] else 2
 
